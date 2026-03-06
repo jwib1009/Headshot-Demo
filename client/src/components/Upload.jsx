@@ -73,7 +73,7 @@ export default function Upload({ onUpload }) {
         onDragLeave={onDragLeave}
         onClick={() => inputRef.current?.click()}
         className={`border-2 border-dashed rounded-xl p-12 text-center cursor-pointer transition-colors
-          ${dragActive ? 'border-blue-500 bg-blue-50' : 'border-gray-300 hover:border-gray-400 bg-white'}`}
+          ${dragActive ? 'border-purple-500 bg-purple-50' : 'border-gray-300 hover:border-gray-400 bg-white'}`}
       >
         <input
           ref={inputRef}

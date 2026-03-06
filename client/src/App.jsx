@@ -4,7 +4,8 @@ import StyleSelection from './components/StyleSelection';
 import Compare from './components/Compare';
 import Download from './components/Download';
 
-const STEPS = { UPLOAD: 0, STYLE: 1, GENERATE: 2, COMPARE: 3 };
+const STEPS = { UPLOAD: 0, STYLE: 1, RESULT: 2 };
+const STEP_LABELS = ['Upload', 'Style', 'Result'];
 
 export default function App() {
   const [step, setStep] = useState(STEPS.UPLOAD);
@@ -47,7 +48,7 @@ export default function App() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setGeneratedUrl(data.generatedUrl);
-      setStep(STEPS.COMPARE);
+      setStep(STEPS.RESULT);
     } catch (err) {
       setError(err.message || 'Generation failed. Please try again.');
     } finally {
@@ -73,32 +74,47 @@ export default function App() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-          <h1
-            className="text-2xl font-bold text-gray-900 cursor-pointer"
-            onClick={handleReset}
-          >
-            Headshot AI
-          </h1>
-          {step > STEPS.UPLOAD && (
-            <button
-              onClick={handleReset}
-              className="text-sm text-gray-500 hover:text-gray-700 transition-colors cursor-pointer"
-            >
-              Start Over
-            </button>
-          )}
-        </div>
+      <header className="pt-8 pb-2">
+        <h1
+          className="text-4xl font-bold text-purple-600 text-center cursor-pointer"
+          onClick={handleReset}
+        >
+          HeadshotPro AI
+        </h1>
+        <p className="text-center text-gray-500 mt-2">
+          Transform any photo into a professional headshot in seconds
+        </p>
       </header>
 
-      {/* Progress bar */}
-      <div className="max-w-5xl mx-auto px-4 mt-6 mb-8">
-        <div className="flex items-center gap-2">
-          {['Upload', 'Style', 'Generate', 'Compare'].map((label, i) => (
-            <div key={label} className="flex items-center gap-2 flex-1">
-              <div className={`h-4 flex-1 rounded-full transition-colors ${i <= step ? 'bg-blue-500' : 'bg-gray-200'}`} />
-              <span className={`text-xs font-medium ${i <= step ? 'text-blue-600' : 'text-gray-400'}`}>{label}</span>
+      {/* Stepper */}
+      <div className="max-w-md mx-auto px-4 mt-8 mb-10">
+        <div className="flex items-center">
+          {STEP_LABELS.map((label, i) => (
+            <div key={label} className="flex items-center flex-1 last:flex-none">
+              <div className="flex flex-col items-center">
+                <div
+                  className={`w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold transition-all
+                    ${i < step
+                      ? 'bg-purple-500 text-white'
+                      : i === step
+                        ? 'bg-purple-500 text-white ring-4 ring-purple-200 scale-110'
+                        : 'bg-gray-200 text-gray-500'}`}
+                >
+                  {i < step ? (
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  ) : (
+                    i + 1
+                  )}
+                </div>
+                <span className={`mt-2 text-xs font-semibold ${i <= step ? 'text-purple-600' : 'text-gray-400'}`}>
+                  {label}
+                </span>
+              </div>
+              {i < STEP_LABELS.length - 1 && (
+                <div className={`flex-1 h-1 mx-2 rounded-full transition-colors ${i < step ? 'bg-purple-500' : 'bg-gray-200'}`} />
+              )}
             </div>
           ))}
         </div>
@@ -130,7 +146,7 @@ export default function App() {
                 disabled={!selectedStyle || loading}
                 className={`px-8 py-3 rounded-lg font-medium text-white transition-colors
                   ${selectedStyle && !loading
-                    ? 'bg-blue-600 hover:bg-blue-700 cursor-pointer'
+                    ? 'bg-purple-600 hover:bg-purple-700 cursor-pointer'
                     : 'bg-gray-300 cursor-not-allowed'}`}
               >
                 {loading ? (
@@ -149,11 +165,11 @@ export default function App() {
           </div>
         )}
 
-        {step === STEPS.COMPARE && (
+        {step === STEPS.RESULT && (
           <div className="space-y-6">
             <Compare originalUrl={originalUrl} generatedUrl={generatedUrl} onBack={handleBack} />
             <div className="flex justify-center">
-              <Download generatedUrl={generatedUrl} />
+              <Download generatedUrl={generatedUrl} onReset={handleReset} />
             </div>
           </div>
         )}

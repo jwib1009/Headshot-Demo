@@ -13,13 +13,13 @@
 
 ## Milestone 2: AI Integration
 
-- [ ] Get a Google Gemini API key and store it securely in an .env file
-- [ ] Connect the Express backend to the Gemini 2.0 Flash image generation API
-- [ ] Create prompt templates for each headshot style (Corporate Classic, Creative Professional, Executive Portrait)
-- [ ] Send the uploaded photo + style prompt to Gemini and receive the generated headshot
-- [ ] Return the generated image to the frontend and display it in the Compare view
-- [ ] Show a loading spinner while the AI is working
-- [ ] Display friendly error messages if something goes wrong (timeout, bad image, etc.)
+- [x] Get a Google Gemini API key and store it securely in an .env file
+- [x] Connect the Express backend to the Gemini 2.0 Flash image generation API
+- [x] Create prompt templates for each headshot style (Corporate Classic, Creative Professional, Executive Portrait)
+- [x] Send the uploaded photo + style prompt to Gemini and receive the generated headshot
+- [x] Return the generated image to the frontend and display it in the Compare view
+- [x] Show a loading spinner while the AI is working
+- [x] Display friendly error messages if something goes wrong (timeout, bad image, etc.)
 
 ## Milestone 3: Polish & Testing
 

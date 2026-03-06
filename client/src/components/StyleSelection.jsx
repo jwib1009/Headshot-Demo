@@ -30,7 +30,7 @@ export default function StyleSelection({ selectedStyle, onSelect }) {
             onClick={() => onSelect(style.id)}
             className={`group relative rounded-xl overflow-hidden text-left transition-all duration-200
               ${selectedStyle === style.id
-                ? 'ring-3 ring-blue-500 scale-[1.02] shadow-lg'
+                ? 'ring-3 ring-purple-500 scale-[1.02] shadow-lg'
                 : 'ring-1 ring-gray-200 hover:ring-gray-300 hover:shadow-md'}`}
           >
             <div className={`h-32 bg-gradient-to-br ${style.gradient} flex items-center justify-center`}>
@@ -44,7 +44,7 @@ export default function StyleSelection({ selectedStyle, onSelect }) {
               <p className="text-gray-500 text-sm mt-1 leading-snug">{style.description}</p>
             </div>
             {selectedStyle === style.id && (
-              <div className="absolute top-2 right-2 bg-blue-500 text-white rounded-full p-1">
+              <div className="absolute top-2 right-2 bg-purple-500 text-white rounded-full p-1">
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
